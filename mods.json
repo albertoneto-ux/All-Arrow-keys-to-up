@@ -1,0 +1,14 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "bigb.arrow-to-up",
+  "name": "Arrow To Up",
+  "version": "1.0.0",
+  "developer": "bigSaac",
+  "description": "Maps Left, Down, and Right keyboard arrow inputs to Up on Android.",
+  "tags": ["gameplay", "utility"],
+  "dependencies": {}
+}
