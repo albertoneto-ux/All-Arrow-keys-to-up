@@ -3,13 +3,10 @@
 
 using namespace geode::prelude;
 
-// Keep this listener alive for the lifetime of the mod.
-static EventListener<EventFilter<KeyboardInputEvent>> s_keyboardListener;
-
 $on_mod(Loaded) {
-    s_keyboardListener.bind([](KeyboardInputData& data) {
-        // Only remap the three requested arrow keys. Preserve Press, Release,
-        // and Repeat actions so normal key-hold behavior is retained.
+    // Listen to all keyboard input events and remap the requested keys.
+    // leak() keeps the listener active for the lifetime of the mod.
+    KeyboardInputEvent().listen([](KeyboardInputData& data) {
         switch (data.key) {
             case KEY_Left:
             case KEY_Down:
@@ -20,5 +17,5 @@ $on_mod(Loaded) {
                 break;
         }
         return ListenerResult::Propagate;
-    });
+    }).leak();
 }
